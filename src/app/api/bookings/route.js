@@ -156,6 +156,21 @@ export function resolveAutoDispatchTechnician(address = '', pincode = '', servic
     };
   }
 
+  // Regional Rule: Sachin Thakur (8 Years Exp - All Plumbing Making Works)
+  // Base: 104 Aravali Parisar, Indore (452016)
+  // Areas: Bengali, Khajrana, Vijay Nagar, Bicholi Mardana, Pipliyana
+  const sachinKeywords = ['pipliyana', 'pipliyahana', 'aravali parisar', 'aravali'];
+  const matchedSachin = sachinKeywords.find(keyword => normAddress.includes(keyword));
+  if (matchedSachin || (normPincode === '452016' && normCategory.includes('making'))) {
+    return {
+      name: 'Sachin Thakur',
+      phone: '+91 91114 43517',
+      zone: 'Aravali Parisar, Pipliyana, Bengali & East Indore Sector',
+      localityMatch: matchedSachin ? matchedSachin.toUpperCase() : 'PIPLIYANA / 452016',
+      vehicle: 'Service Bike (MP 09 ST 3517)'
+    };
+  }
+
   // Zone: Bicholi Mardana Lead (Pankaj Sharma)
   const zone2Keywords = [
     'bicholi mardana',

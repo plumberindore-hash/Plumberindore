@@ -523,6 +523,48 @@ export async function validateWorkerToken(tokenString) {
         today_jobs_count: 0,
         total_jobs_count: 360,
         is_active: true
+      },
+      'sachin_3517': {
+        id: '11111111-1111-1111-1111-111111111113',
+        name: 'Sachin Thakur',
+        phone: '+91 91114 43517',
+        alt_phone: '+91 97133 66898',
+        locality: 'Bengali Square / Khajrana / Vijay Nagar / Bicholi Mardana / Pipliyana',
+        trade: 'Plumbing',
+        status: 'ONLINE_FREE',
+        wallet_balance_paise: 50000,
+        rating: 4.97,
+        today_jobs_count: 0,
+        total_jobs_count: 480,
+        is_active: true
+      },
+      'sachinthakur_3517': {
+        id: '11111111-1111-1111-1111-111111111113',
+        name: 'Sachin Thakur',
+        phone: '+91 91114 43517',
+        alt_phone: '+91 97133 66898',
+        locality: 'Bengali Square / Khajrana / Vijay Nagar / Bicholi Mardana / Pipliyana',
+        trade: 'Plumbing',
+        status: 'ONLINE_FREE',
+        wallet_balance_paise: 50000,
+        rating: 4.97,
+        today_jobs_count: 0,
+        total_jobs_count: 480,
+        is_active: true
+      },
+      'sachin_6898': {
+        id: '11111111-1111-1111-1111-111111111113',
+        name: 'Sachin Thakur',
+        phone: '+91 91114 43517',
+        alt_phone: '+91 97133 66898',
+        locality: 'Bengali Square / Khajrana / Vijay Nagar / Bicholi Mardana / Pipliyana',
+        trade: 'Plumbing',
+        status: 'ONLINE_FREE',
+        wallet_balance_paise: 50000,
+        rating: 4.97,
+        today_jobs_count: 0,
+        total_jobs_count: 480,
+        is_active: true
       }
     };
 
