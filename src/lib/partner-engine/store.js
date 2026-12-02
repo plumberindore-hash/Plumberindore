@@ -100,9 +100,12 @@ let mockWorkers = [
   { id: '11111111-1111-1111-1111-111111111105', name: 'Vansh Budhlani', phone: '+91 95898 18490', locality: 'Sudama Nagar', status: 'ONLINE_FREE', wallet_balance_paise: 50000, rating: 4.96, today_jobs_count: 0, total_jobs_count: 340, is_active: true, last_seen_at: new Date().toISOString(), token: 'vansh_8490' },
   { id: '11111111-1111-1111-1111-111111111106', name: 'Ramiz', phone: '+91 92299 59827', locality: 'Annapurna', status: 'ONLINE_FREE', wallet_balance_paise: 50000, rating: 4.96, today_jobs_count: 0, total_jobs_count: 320, is_active: true, last_seen_at: new Date().toISOString(), token: 'ramiz_9827' },
   { id: '11111111-1111-1111-1111-111111111107', name: 'Aman Meena', phone: '+91 70895 98182', locality: 'Indore', status: 'ONLINE_FREE', wallet_balance_paise: 50000, rating: 4.97, today_jobs_count: 0, total_jobs_count: 450, is_active: true, last_seen_at: new Date().toISOString(), token: 'aman_8182' },
-  { id: '11111111-1111-1111-1111-111111111191', name: 'Ramesh Kumar', phone: '+91 98765 43210', locality: 'Vijay Nagar', status: 'ONLINE_FREE', wallet_balance_paise: 48500, rating: 4.96, today_jobs_count: 2, total_jobs_count: 142, is_active: true, last_seen_at: new Date().toISOString(), token: 'ramesh_4821' },
-  { id: '11111111-1111-1111-1111-111111111192', name: 'Suresh Patel', phone: '+91 84595 59141', locality: 'Palasia', status: 'BUSY', wallet_balance_paise: 8200, rating: 4.88, today_jobs_count: 1, total_jobs_count: 98, is_active: true, last_seen_at: new Date().toISOString(), token: 'suresh_8821' },
-  { id: '11111111-1111-1111-1111-111111111193', name: 'Rajesh Yadav', phone: '+91 76543 21098', locality: 'Rau', status: 'OFFLINE', wallet_balance_paise: 21000, rating: 4.75, today_jobs_count: 0, total_jobs_count: 84, is_active: true, last_seen_at: new Date(Date.now() - 3600000).toISOString(), token: 'rajesh_7654' }
+  { id: '11111111-1111-1111-1111-111111111108', name: 'Arjun Solanki', phone: '+91 97536 28898', locality: 'Vijay Nagar / All over Indore', trade: 'Chimney & Gas Stove Service', status: 'ONLINE_FREE', wallet_balance_paise: 50000, rating: 4.97, today_jobs_count: 0, total_jobs_count: 310, is_active: true, last_seen_at: new Date().toISOString(), token: 'arjun_2889' },
+  { id: '11111111-1111-1111-1111-111111111109', name: 'Shubham Parmar', phone: '+91 70890 05616', locality: 'Vijay Nagar / Scheme 136', trade: 'Electrician', status: 'ONLINE_FREE', wallet_balance_paise: 50000, rating: 4.96, today_jobs_count: 0, total_jobs_count: 280, is_active: true, last_seen_at: new Date().toISOString(), token: 'shubham_5616' },
+  { id: '11111111-1111-1111-1111-111111111110', name: 'Suraj Kevat', phone: '+91 99776 37485', locality: 'Indore / Dewas / Ujjain', trade: 'Plumbing', status: 'ONLINE_FREE', wallet_balance_paise: 50000, rating: 4.95, today_jobs_count: 0, total_jobs_count: 350, is_active: true, last_seen_at: new Date().toISOString(), token: 'suraj_7485' },
+  { id: '11111111-1111-1111-1111-111111111111', name: 'Shekhar Parmar', phone: '+91 99933 28634', locality: 'Bijalpur / Rajendra Nagar / Khandwa Road', trade: 'Plumbing', status: 'ONLINE_FREE', wallet_balance_paise: 50000, rating: 4.96, today_jobs_count: 0, total_jobs_count: 290, is_active: true, last_seen_at: new Date().toISOString(), token: 'shekhar_8634' },
+  { id: '11111111-1111-1111-1111-111111111112', name: 'Yogesh Mahajan', phone: '+91 76202 88230', address: 'Bholaram Ustad Marg, Indore', locality: 'Bholaram Ustad Marg / Bhawarkua / Palasia / Vijay Nagar', trade: 'Plumbing', experience_years: 6, skills: 'Pipe leakage, motor installation, flush tank repair, all plumbing works', pincodes: ['452014', '452010', '452016', '452001', '453331', '452020'], status: 'ONLINE_FREE', wallet_balance_paise: 50000, rating: 4.97, today_jobs_count: 0, total_jobs_count: 360, is_active: true, last_seen_at: new Date().toISOString(), token: 'yogesh_8230' },
+  { id: '11111111-1111-1111-1111-111111111113', name: 'Sachin Thakur', phone: '+91 91114 43517', alt_phone: '+91 97133 66898', address: '104 Aravali Parisar, Indore - 452016', locality: 'Bengali Square / Khajrana / Vijay Nagar / Bicholi Mardana / Pipliyana', trade: 'Plumbing', experience_years: 8, skills: 'All making & complete plumbing works', pincodes: ['452016', '452010'], status: 'ONLINE_FREE', wallet_balance_paise: 50000, rating: 4.97, today_jobs_count: 0, total_jobs_count: 480, is_active: true, last_seen_at: new Date().toISOString(), token: 'sachin_3517' }
 ];
 
 let mockJobs = [];
@@ -115,7 +118,9 @@ let mockSettings = {
   job_escalation_minutes: 30,
   customer_payment_reminder_minutes: 15,
   job_stale_minutes: 60,
-  notification_retry_limit: 3
+  notification_retry_limit: 3,
+  auto_dispatch_broadcast: true,
+  dispatch_mode: 'AUTO_BROADCAST'
 };
 let otpAttempts = {};
 let inFlightSettlements = new Set();
@@ -143,6 +148,8 @@ export async function getPlatformSettings() {
           customer_payment_reminder_minutes: Number(s.customer_payment_reminder_minutes ?? 15),
           job_stale_minutes: Number(s.job_stale_minutes ?? 60),
           notification_retry_limit: Number(s.notification_retry_limit ?? 3),
+          auto_dispatch_broadcast: s.auto_dispatch_broadcast !== false,
+          dispatch_mode: s.dispatch_mode || 'AUTO_BROADCAST',
           ...s
         };
       }
@@ -185,13 +192,41 @@ export async function getFleet(filters = {}) {
 
       const { data, error } = await query;
       if (!error && data && data.length > 0) {
-        return data.map(w => {
+        const dbWorkers = data.map(w => {
           const activeToken = w.tokens?.find(t => t.is_active && !t.revoked_at)?.token || w.tokens?.[0]?.token;
           return {
             ...w,
             token: activeToken || `${(w.name || 'worker').toLowerCase().replace(/[^a-z0-9]/g, '')}_${(w.phone || '9999').slice(-4)}`
           };
         });
+
+        // Merge verified fleet fallback workers if not already in DB, and apply active filters cleanly
+        const merged = [...dbWorkers];
+        mockWorkers.forEach(mw => {
+          const alreadyExists = merged.some(w =>
+            w.id === mw.id ||
+            (w.phone && mw.phone && w.phone.replace(/\D/g, '') === mw.phone.replace(/\D/g, ''))
+          );
+          if (alreadyExists) return;
+
+          if (filters.locality && filters.locality !== 'All Areas' && !(mw.locality || '').toLowerCase().includes(filters.locality.toLowerCase())) {
+            return;
+          }
+          if (filters.status && filters.status !== 'ALL' && mw.status !== filters.status) {
+            return;
+          }
+          if (filters.search) {
+            const s = filters.search.toLowerCase();
+            const matchesSearch =
+              (mw.name || '').toLowerCase().includes(s) ||
+              (mw.phone || '').includes(s) ||
+              (mw.alt_phone || '').includes(s) ||
+              (mw.locality || '').toLowerCase().includes(s);
+            if (!matchesSearch) return;
+          }
+          merged.push(mw);
+        });
+        return merged;
       }
     } catch (e) {}
   }
@@ -1742,6 +1777,14 @@ export async function unsuspendWorker(workerId, actor = 'Owner') {
   worker.is_suspended = false;
   worker.is_active = true;
   return { success: true, message: 'Technician reinstated.', worker };
+}
+
+export async function toggleWorkerActive(workerId, isActive, actor = 'Owner') {
+  if (isActive) {
+    return unsuspendWorker(workerId, actor);
+  } else {
+    return suspendWorker(workerId, 'Suspended by admin', actor);
+  }
 }
 
 export async function generateWorkerToken(workerId, actor = 'Owner') {
