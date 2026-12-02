@@ -252,8 +252,25 @@ export async function GET(request) {
       linkedInquiryId: l.raw_payload?.linkedInquiryId || null
     }));
 
-    // 4. Certified Field Fleet: Ajay Mahajan, Pankaj Sharma & Saurabh Electrician
+    // 4. Certified Field Fleet (14 Verified Indore Technicians)
     const DEFAULT_FLEET = [
+      {
+        id: 'TECH-IND-00',
+        name: 'Ansh Patidar',
+        title: 'All-Rounder Master Technician',
+        phone: '+91 93435 05454',
+        rating: 4.99,
+        repairsCount: 520,
+        vehicleNumber: 'Service Vehicle (MP 09 AP 5454)',
+        photoUrl: 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=200&h=200&q=80',
+        specialty: 'Plumber, Electrician, Appliance Repair, Pest Control, Carpenter, Paint',
+        operatingArea: 'All over Indore',
+        serviceArea: 'All over Indore',
+        locatedIn: 'All over Indore',
+        specialization: 'Plumber, Electrician, Appliance Repair, Pest Control, Carpenter, Paint',
+        status: 'Available',
+        eta: 'Prompt Arrival'
+      },
       {
         id: 'TECH-IND-01',
         name: 'Ajay Mahajan',
