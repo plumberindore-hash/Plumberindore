@@ -49,9 +49,13 @@ function SignupContent() {
         
         {/* Header */}
         <div className="bg-slate-900 text-white p-6 sm:p-8 text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/20 font-bold mb-3">
-            <Wrench className="w-7 h-7 stroke-[2.5]" />
-          </div>
+          <img
+            src="/logo.png"
+            alt="PlumberIndore Official Logo"
+            width={48}
+            height={48}
+            className="w-12 h-12 object-contain mx-auto drop-shadow-md mb-3 select-none"
+          />
           <h1 className="text-2xl font-extrabold font-heading text-white">Create PlumberIndore Account</h1>
           <p className="text-xs text-amber-400 font-semibold">Doorstep Plumbing & Appliance Repair in Indore</p>
         </div>
@@ -77,7 +81,7 @@ function SignupContent() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Ansh Patidar"
+                  placeholder="Enter your full name"
                   className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   required
                 />
@@ -97,7 +101,7 @@ function SignupContent() {
                   maxLength={10}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                  placeholder="98765 12345"
+                  placeholder="Enter 10-digit mobile number"
                   className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   required
                 />
@@ -114,7 +118,7 @@ function SignupContent() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ansh@example.com"
+                  placeholder="Enter email address"
                   className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   required
                 />
@@ -131,7 +135,7 @@ function SignupContent() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="Create a secure password"
                   className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   required
                 />

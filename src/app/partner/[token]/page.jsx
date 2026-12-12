@@ -14,6 +14,7 @@ import {
   QrCode, 
   DollarSign, 
   KeyRound, 
+  Lock,
   Briefcase, 
   RefreshCw,
   X,
@@ -529,7 +530,7 @@ export default function WorkerMobileConsolePage({ params }) {
     return (
       <div className="min-h-screen bg-[#0F1B33] text-white flex flex-col items-center justify-center p-6 text-center select-none">
         <div className="w-16 h-16 rounded-3xl bg-red-500/20 text-red-400 flex items-center justify-center mb-4 border border-red-500/30">
-          <AlertTriangle className="w-8 h-8" />
+          <Lock className="w-8 h-8" />
         </div>
         <h1 className="text-xl font-black text-white">Access Token Revoked</h1>
         <p className="text-sm text-slate-300 mt-2 max-w-xs">{revokedReason}</p>
@@ -542,14 +543,36 @@ export default function WorkerMobileConsolePage({ params }) {
 
   return (
     <div className="min-h-screen bg-[#F5F8FC] text-[#0F172A] flex justify-center selection:bg-amber-400 selection:text-slate-950 pb-24">
+      {/* Absolute CSS isolation against customer layout leak */}
+      <style>{`
+        header:not([data-partner-header]),
+        footer,
+        .customer-helpline-bar,
+        [data-customer-header="true"],
+        [data-customer-nav="true"],
+        [data-customer-footer="true"],
+        [data-chat-widget="true"],
+        #live-chatbot-root,
+        div:has(> a[href*="wa.me/919752524398"]) {
+          display: none !important;
+          visibility: hidden !important;
+          pointer-events: none !important;
+          height: 0 !important;
+          overflow: hidden !important;
+        }
+      `}</style>
       <div className="w-full max-w-[430px] bg-white min-h-screen flex flex-col shadow-2xl relative">
 
         {/* 1. Dedicated Technician Header Bar */}
-        <header className="bg-[#0F1B33] text-white px-4 py-3 sticky top-0 z-30 flex items-center justify-between border-b border-slate-800 shadow-md">
+        <header data-partner-header="true" className="bg-[#0F1B33] text-white px-4 py-3 sticky top-0 z-30 flex items-center justify-between border-b border-slate-800 shadow-md">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#FFB21A] to-[#F59E0B] flex items-center justify-center text-[#0F1B33] font-black shadow-xs">
-              <Wrench className="w-4 h-4" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="PlumberIndore Official Logo"
+              width={32}
+              height={32}
+              className="w-8 h-8 object-contain shrink-0 select-none"
+            />
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-extrabold text-sm tracking-tight">Plumber<span className="text-[#FFB21A]">Indore</span></span>
@@ -1471,7 +1494,7 @@ export default function WorkerMobileConsolePage({ params }) {
         )}
 
         {/* 3. Dedicated Technician Bottom Navigation (Jobs, Earnings, History) */}
-        <nav className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-[#0F1B33] border-t border-slate-800 grid grid-cols-3 py-2 px-2 z-40 shadow-2xl pb-safe">
+        <nav data-partner-nav="true" className="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-[#0F1B33] border-t border-slate-800 grid grid-cols-3 py-2 px-2 z-50 shadow-2xl pb-safe">
           <button
             type="button"
             onClick={() => setNavTab('jobs')}

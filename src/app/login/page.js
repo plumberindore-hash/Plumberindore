@@ -91,8 +91,12 @@ function LoginContent() {
     setLoading(true);
 
     try {
-      await loginWithEmail(email, password);
-      router.push(returnUrl);
+      const res = await loginWithEmail(email, password);
+      if (res?.redirectTo) {
+        router.push(res.redirectTo);
+      } else {
+        router.push(returnUrl);
+      }
     } catch (err) {
       setErrorMsg(err.message || 'Invalid email or password');
     } finally {
@@ -106,9 +110,13 @@ function LoginContent() {
         
         {/* Header */}
         <div className="bg-slate-900 text-white p-6 sm:p-8 text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center mx-auto shadow-lg shadow-amber-500/20 font-bold mb-3">
-            <Wrench className="w-7 h-7 stroke-[2.5]" />
-          </div>
+          <img
+            src="/logo.png"
+            alt="PlumberIndore Official Logo"
+            width={48}
+            height={48}
+            className="w-12 h-12 object-contain mx-auto drop-shadow-md mb-3 select-none"
+          />
           <h1 className="text-2xl font-extrabold font-heading text-white">Welcome to PlumberIndore</h1>
           <p className="text-xs text-amber-400 font-semibold">Doorstep Plumbing & Appliance Services in Indore</p>
         </div>
@@ -185,7 +193,7 @@ function LoginContent() {
                         maxLength={10}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                        placeholder="98765 12345"
+                        placeholder="Enter 10-digit mobile number"
                         className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none"
                         required
                       />
@@ -225,14 +233,13 @@ function LoginContent() {
                         maxLength={6}
                         value={otp}
                         onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-                        placeholder="123456"
+                        placeholder="Enter 6-digit OTP"
                         className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-center tracking-[0.4em] font-mono text-lg font-bold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none"
                         required
                       />
                     </div>
 
-                    <div className="bg-amber-50 border border-amber-200 p-2.5 rounded-xl mt-2 flex items-center justify-between text-xs text-amber-900">
-                      <span className="font-semibold">Demo Test OTP Code: <strong className="font-mono">123456</strong></span>
+                    <div className="mt-2 flex items-center justify-end text-xs text-slate-500">
                       {otpTimer > 0 ? (
                         <span className="text-[11px] text-slate-500 font-semibold">Resend in {otpTimer}s</span>
                       ) : (
@@ -273,7 +280,7 @@ function LoginContent() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="ansh@example.com"
+                    placeholder="Enter email address"
                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none"
                     required
                   />
@@ -290,7 +297,7 @@ function LoginContent() {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
+                    placeholder="Enter password"
                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 focus:outline-none"
                     required
                   />

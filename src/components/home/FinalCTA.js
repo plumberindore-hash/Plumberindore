@@ -39,11 +39,11 @@ export default function FinalCTA() {
           </button>
 
           <a
-            href="tel:+919174934135"
+            href="tel:+919752524398"
             className="w-full sm:w-auto bg-white/90 hover:bg-white text-slate-950 font-bold px-8 py-4 rounded-xl text-sm shadow-md transition-all flex items-center justify-center gap-2 border border-slate-950/20"
           >
             <Phone className="w-4 h-4 text-slate-950" />
-            <span>Call Helpline: +91 91749 34135</span>
+            <span>Call Helpline: +91 97525 24398</span>
           </a>
         </div>
 

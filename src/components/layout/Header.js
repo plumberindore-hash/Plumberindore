@@ -53,7 +53,7 @@ export default function Header() {
       ).slice(0, 4)
     : [];
 
-  const showSearchResults = isSearchFocused && trimmedQuery.length >= 1 && (matchingServices.length > 0 || matchingAreas.length > 0);
+  const showSuggestions = isSearchFocused && trimmedQuery.length >= 1 && (matchingServices.length > 0 || matchingAreas.length > 0);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,27 +67,27 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close menus on page route changes
+  // Handle click outside to close mega menu and search dropdown
   useEffect(() => {
-    setIsMobileMenuOpen(false);
-    setIsMegaMenuOpen(false);
-    setIsSearchFocused(false);
-    setSearchQuery('');
-  }, [pathname]);
-
-  // Click outside to dismiss search results
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target)) {
-        setIsSearchFocused(false);
-      }
-      if (megaMenuContainerRef.current && !megaMenuContainerRef.current.contains(e.target)) {
+    const handleClickOutside = (event) => {
+      if (megaMenuContainerRef.current && !megaMenuContainerRef.current.contains(event.target)) {
         setIsMegaMenuOpen(false);
+      }
+      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target)) {
+        setIsSearchFocused(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (trimmedQuery) {
+      setIsSearchFocused(false);
+      router.push(`/services?query=${encodeURIComponent(trimmedQuery)}`);
+    }
+  };
 
   const handleSelectService = (slug) => {
     setIsSearchFocused(false);
@@ -95,10 +95,10 @@ export default function Header() {
     router.push(getLegacyServiceRedirect(slug));
   };
 
-  const handleSelectArea = (areaSlug) => {
+  const handleSelectArea = (slug) => {
     setIsSearchFocused(false);
     setSearchQuery('');
-    router.push(`/${areaSlug}`);
+    router.push(`/${slug}`);
   };
 
   const handleMouseEnterServices = () => {
@@ -121,84 +121,98 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" ref={megaMenuContainerRef}>
         <div className="flex items-center justify-between gap-4">
           
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2.5 shrink-0 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-md group-hover:scale-105 transition-transform">
-              <Wrench className="w-5 h-5 stroke-[2.5]" />
-            </div>
-            <div>
-              <span className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center">
+          {/* Brand Logo - PlumberIndore */}
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+            <img
+              src="/logo.png"
+              alt="PlumberIndore Official Logo"
+              width={40}
+              height={40}
+              className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0 select-none group-hover:scale-105 transition-transform duration-200"
+            />
+            <div className="flex flex-col">
+              <span className="text-xl font-extrabold tracking-tight text-white font-heading leading-tight">
                 Plumber<span className="text-amber-400">Indore</span>
               </span>
-              <span className="block text-[9px] uppercase tracking-widest text-slate-400 font-bold -mt-1">
-                Doorstep Experts
+              <span className="text-[10px] font-medium tracking-wider text-slate-400 uppercase -mt-0.5">
+                {t.tagline}
               </span>
             </div>
           </Link>
 
-          {/* Search Bar - Desktop */}
-          <div ref={searchContainerRef} className="hidden md:flex flex-1 max-w-md mx-6 relative">
-            <div className="relative w-full">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          {/* Global Search Bar with Instant Auto-Suggest Dropdown */}
+          <div className="hidden lg:block flex-1 max-w-sm relative" ref={searchContainerRef}>
+            <form onSubmit={handleSearchSubmit} className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setIsSearchFocused(true)}
-                placeholder="Search plumbing, AC, electrician or area..."
-                className="w-full pl-10 pr-9 py-2 bg-slate-800/90 border border-slate-700/80 rounded-full text-xs font-semibold text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all shadow-inner"
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setIsSearchFocused(true);
+                }}
+                placeholder={t.searchPlaceholder}
+                className="w-full pl-9 pr-4 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-semibold text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 transition-colors"
               />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
+            </form>
 
-            {/* Instant Search Suggestions Dropdown */}
-            {showSearchResults && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-2.5 space-y-2 z-50">
+            {/* Instant Auto-suggest Dropdown */}
+            {showSuggestions && (
+              <div className="absolute top-full left-0 right-0 mt-2 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden z-50 divide-y divide-slate-800 animate-in fade-in slide-in-from-top-1 duration-150">
                 {matchingServices.length > 0 && (
-                  <div>
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-2 py-1">
-                      Services
+                  <div className="p-2 space-y-1">
+                    <div className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-400">
+                      Services & Repairs
                     </div>
                     {matchingServices.map((srv) => (
                       <button
                         key={srv.id}
+                        type="button"
                         onClick={() => handleSelectService(srv.slug)}
-                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 flex items-center justify-between text-xs text-white group transition-colors"
+                        className="w-full text-left px-2.5 py-2 hover:bg-slate-800 rounded-xl flex items-center justify-between group transition-colors"
                       >
-                        <div className="flex items-center space-x-2">
-                          <Wrench className="w-3.5 h-3.5 text-amber-400" />
-                          <span className="font-semibold">{srv.name}</span>
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                            <Wrench className="w-3.5 h-3.5" />
+                          </div>
+                          <div>
+                            <span className="text-xs font-bold text-white group-hover:text-amber-400 block transition-colors">
+                              {srv.name}
+                            </span>
+                            <span className="text-[10px] text-slate-400">Starts from ₹{srv.startingPrice}</span>
+                          </div>
                         </div>
-                        <span className="text-amber-400 font-bold">₹{srv.startingPrice}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition-all" />
                       </button>
                     ))}
                   </div>
                 )}
 
                 {matchingAreas.length > 0 && (
-                  <div className="pt-2 border-t border-slate-800">
-                    <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold px-2 py-1">
-                      Indore Areas
+                  <div className="p-2 space-y-1">
+                    <div className="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
+                      Indore Hubs & Localities
                     </div>
                     {matchingAreas.map((area) => (
                       <button
                         key={area.slug}
+                        type="button"
                         onClick={() => handleSelectArea(area.slug)}
-                        className="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 flex items-center justify-between text-xs text-white group transition-colors"
+                        className="w-full text-left px-2.5 py-2 hover:bg-slate-800 rounded-xl flex items-center justify-between group transition-colors"
                       >
-                        <div className="flex items-center space-x-2">
-                          <MapPin className="w-3.5 h-3.5 text-blue-400" />
-                          <span className="font-semibold">{area.name}</span>
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                            <MapPin className="w-3.5 h-3.5" />
+                          </div>
+                          <div>
+                            <span className="text-xs font-bold text-white group-hover:text-emerald-400 block transition-colors">
+                              {area.name} (Pincode {area.pincode})
+                            </span>
+                            <span className="text-[10px] text-slate-400">Doorstep ETA: {area.eta}</span>
+                          </div>
                         </div>
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-400 transition-colors" />
+                        <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all" />
                       </button>
                     ))}
                   </div>
@@ -207,51 +221,73 @@ export default function Header() {
             )}
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-7 text-xs font-bold text-slate-300">
-            <Link href="/" className="hover:text-amber-400 transition-colors">
-              Home
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-6">
+            <Link
+              href="/"
+              className={`text-sm font-semibold transition-colors duration-200 ${
+                pathname === '/' ? 'text-amber-400 font-bold' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              {t.navHome}
             </Link>
 
-            {/* Services with Hover Dropdown */}
-            <div
-              className="relative py-2 cursor-pointer flex items-center space-x-1 hover:text-amber-400 transition-colors"
+            {/* Services Link with Mega Menu Trigger */}
+            <div 
+              className="py-1"
               onMouseEnter={handleMouseEnterServices}
               onMouseLeave={handleMouseLeaveServices}
             >
-              <span>Services</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isMegaMenuOpen ? 'rotate-180 text-amber-400' : ''}`} />
+              <button
+                type="button"
+                onClick={() => setIsMegaMenuOpen(!isMegaMenuOpen)}
+                className={`text-sm font-semibold transition-colors duration-200 inline-flex items-center gap-1 focus:outline-none py-1 ${
+                  pathname.startsWith('/services') || isMegaMenuOpen
+                    ? 'text-amber-400 font-bold' 
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <span>{t.navServices}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isMegaMenuOpen ? 'rotate-180 text-amber-400' : ''}`} />
+              </button>
             </div>
 
-            <Link href="/services" className="hover:text-amber-400 transition-colors">
-              All Repairs
+            <Link
+              href="/blog"
+              className={`text-sm font-semibold transition-colors duration-200 ${
+                pathname.startsWith('/blog') ? 'text-amber-400 font-bold' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              {t.navBlog || 'Blog'}
             </Link>
 
-            <Link href="/about" className="hover:text-amber-400 transition-colors">
-              About
-            </Link>
-
-            <Link href="/contact" className="hover:text-amber-400 transition-colors">
-              Contact
+            <Link
+              href="/about"
+              className={`text-sm font-semibold transition-colors duration-200 ${
+                pathname === '/about' ? 'text-amber-400 font-bold' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              {t.navAbout}
             </Link>
           </nav>
 
-          {/* Action CTAs */}
-          <div className="flex items-center space-x-3">
+          {/* Right Action CTA Button (Book Now) */}
+          <div className="hidden md:flex items-center gap-3">
             <button
               type="button"
               onClick={() => openBookingModal('ac-repair')}
-              className="hidden sm:inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-400 text-slate-950 font-extrabold text-xs shadow-md shadow-amber-500/20 hover:from-amber-400 hover:to-amber-300 transition-all active:scale-95"
+              className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-amber-500/20 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5"
             >
-              <span>⚡ Book Now</span>
+              {t.bookNow}
             </button>
+          </div>
 
-            {/* Mobile Hamburger Button */}
+          {/* Mobile Menu Hamburger */}
+          <div className="flex md:hidden items-center gap-2">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
-              aria-label="Toggle Mobile Menu"
+              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -259,18 +295,43 @@ export default function Header() {
 
         </div>
 
-        {/* Desktop Mega Menu Dropdown */}
+        {/* Mega Menu Dropdown anchored to header container */}
         <ServicesMegaMenu
           isOpen={isMegaMenuOpen}
+          onClose={() => setIsMegaMenuOpen(false)}
           onMouseEnter={handleMouseEnterServices}
           onMouseLeave={handleMouseLeaveServices}
-          onClose={() => setIsMegaMenuOpen(false)}
         />
       </div>
 
       {/* Mobile Slide-down Menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3">
+          {/* Mobile Menu Brand Header */}
+          <div className="flex items-center justify-between pb-2.5 border-b border-slate-800/80">
+            <Link
+              href="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center gap-2.5"
+            >
+              <img
+                src="/logo.png"
+                alt="PlumberIndore Official Logo"
+                width={32}
+                height={32}
+                className="w-8 h-8 object-contain shrink-0 select-none"
+              />
+              <div className="flex flex-col">
+                <span className="text-base font-extrabold tracking-tight text-white font-heading leading-tight">
+                  Plumber<span className="text-amber-400">Indore</span>
+                </span>
+                <span className="text-[9px] font-semibold tracking-wider text-slate-400 uppercase -mt-0.5">
+                  {t.tagline}
+                </span>
+              </div>
+            </Link>
+          </div>
+
           {/* Mobile Search Input */}
           <div className="relative mb-3">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -306,43 +367,88 @@ export default function Header() {
                     className="w-full text-left p-2 rounded-lg bg-slate-900 hover:bg-slate-800 flex items-center justify-between text-xs text-white"
                   >
                     <span className="font-bold">{area.name}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="text-emerald-400">{area.eta}</span>
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-xs font-bold text-slate-300">
-            <Link
-              href="/"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 hover:text-white"
-            >
-              Home
-            </Link>
-            <Link
-              href="/services"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 hover:text-white"
-            >
-              All Services
-            </Link>
-            <Link
-              href="/about"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 hover:text-white"
-            >
-              About Company
-            </Link>
-            <Link
-              href="/contact"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 hover:text-white"
-            >
-              Contact Indore
-            </Link>
+          <Link
+            href="/"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block px-3 py-2 text-base font-semibold text-slate-200 hover:text-amber-400 hover:bg-slate-800/50 rounded-lg"
+          >
+            {t.navHome}
+          </Link>
+
+          <Link
+            href="/services"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block px-3 py-2 text-base font-semibold text-amber-400 hover:bg-slate-800/50 rounded-lg"
+          >
+            {t.navServices}
+          </Link>
+
+          {/* Mobile Categories Links */}
+          <div className="pl-3 pr-2 py-1 space-y-1 bg-slate-950/60 rounded-xl border border-slate-800/80 my-1">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block px-2 pt-1">
+              Main Categories
+            </span>
+            <div className="grid grid-cols-2 gap-1 pb-1">
+              <Link
+                href="/appliance"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="px-2 py-1.5 text-xs font-semibold text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 rounded-lg block"
+              >
+                Appliance Repair
+              </Link>
+              <Link
+                href="/plumber"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="px-2 py-1.5 text-xs font-semibold text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 rounded-lg block"
+              >
+                Plumbing
+              </Link>
+              <Link
+                href="/electrician"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="px-2 py-1.5 text-xs font-semibold text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 rounded-lg block"
+              >
+                Electrician
+              </Link>
+              <Link
+                href="/pest-control"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="px-2 py-1.5 text-xs font-semibold text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 rounded-lg block"
+              >
+                Pest Control
+              </Link>
+              <Link
+                href="/carpenter-paint"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="px-2 py-1.5 text-xs font-semibold text-slate-300 hover:text-amber-400 hover:bg-slate-800/60 rounded-lg col-span-2 block"
+              >
+                Carpenter & Paint
+              </Link>
+            </div>
           </div>
+
+          <Link
+            href="/blog"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block px-3 py-2 text-base font-semibold text-slate-200 hover:text-amber-400 hover:bg-slate-800/50 rounded-lg"
+          >
+            {t.navBlog || 'Blog'}
+          </Link>
+
+          <Link
+            href="/about"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block px-3 py-2 text-base font-semibold text-slate-200 hover:text-amber-400 hover:bg-slate-800/50 rounded-lg"
+          >
+            {t.navAbout}
+          </Link>
 
           <div className="pt-2">
             <button
@@ -353,7 +459,7 @@ export default function Header() {
               }}
               className="w-full bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold py-3 rounded-xl text-sm text-center block shadow-md"
             >
-              {t('bookNow')}
+              {t.bookNow}
             </button>
           </div>
         </div>

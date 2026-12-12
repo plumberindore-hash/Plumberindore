@@ -59,97 +59,126 @@ export default function Footer() {
 
   return (
     <footer data-customer-footer="true" className="bg-slate-950 text-slate-400 pt-16 pb-24 md:pb-12 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        {/* Top Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+          
           {/* Col 1: Brand Info */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="inline-flex items-center space-x-2">
-              <span className="text-2xl font-black text-white tracking-tight">
+            <Link href="/" className="inline-flex items-center gap-2.5 group">
+              <img
+                src="/logo.png"
+                alt="PlumberIndore Official Logo"
+                width={36}
+                height={36}
+                className="w-9 h-9 object-contain shrink-0 select-none group-hover:scale-105 transition-transform duration-200"
+              />
+              <span className="text-xl font-extrabold text-white font-heading">
                 Plumber<span className="text-amber-400">Indore</span>
               </span>
             </Link>
-            <p className="text-xs leading-relaxed text-slate-400 max-w-sm">
-              Indore’s premier on-demand doorstep service platform. Certified professionals for plumbing, electrical, AC repair, home appliances, and sanitization across all 85+ wards.
+
+            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
+              PlumberIndore Tech Services Private Limited is Indore’s premier doorstep plumbing and home appliance repair network. Certified HVAC engineers and plumbing specialists at your doorstep across Indore.
             </p>
-            <div className="pt-2 flex items-center space-x-3 text-slate-300">
-              {socialLinks.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center hover:bg-amber-400 hover:text-slate-950 transition-colors"
-                  aria-label={s.name}
-                >
-                  {s.icon}
-                </a>
-              ))}
+
+            <div className="space-y-2 text-xs text-slate-300 pt-2">
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Doorstep Service Coverage across Indore, Madhya Pradesh</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
+                <a href="tel:+919752524398" className="hover:text-amber-400 font-bold">+91 97525 24398</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-amber-400 shrink-0" />
+                <a href="mailto:plumberindore@gmail.com" className="hover:text-amber-400 font-semibold">plumberindore@gmail.com</a>
+              </div>
+            </div>
+
+            {/* Social Media Icons Row */}
+            <div className="pt-3 space-y-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block font-heading">
+                Connect With Us
+              </span>
+              <div className="flex items-center gap-2.5">
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Follow PlumberIndore on ${social.name}`}
+                    className="w-9 h-9 rounded-full bg-slate-900 hover:bg-amber-500 text-slate-300 hover:text-slate-950 border border-slate-800 hover:border-amber-400 flex items-center justify-center transition-all duration-200 shadow-sm hover:scale-110 group"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Col 2: Services */}
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Popular Services</h4>
+          {/* Col 2: Services List */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-white font-heading">
+              Our Services
+            </h4>
             <ul className="space-y-2 text-xs">
-              <li><Link href="/services/plumber" className="hover:text-amber-400 transition-colors">Emergency Plumbing</Link></li>
-              <li><Link href="/appliance/ac-repair" className="hover:text-amber-400 transition-colors">AC Repair & Service</Link></li>
-              <li><Link href="/services/electrician" className="hover:text-amber-400 transition-colors">Electrician Doorstep</Link></li>
-              <li><Link href="/appliance/refrigerator" className="hover:text-amber-400 transition-colors">Refrigerator Repair</Link></li>
-              <li><Link href="/appliance/washing-machine" className="hover:text-amber-400 transition-colors">Washing Machine Fix</Link></li>
-              <li><Link href="/appliance/ro-purifier" className="hover:text-amber-400 transition-colors">RO Water Purifier</Link></li>
+              {SERVICES_DATA.slice(0, 6).map((srv) => (
+                <li key={srv.id}>
+                  <Link href={getLegacyServiceRedirect(srv.slug)} className="hover:text-amber-400 transition-colors">
+                    {srv.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Col 3: Service Areas */}
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Service Areas</h4>
+          <div className="space-y-3">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-white font-heading">
+              Indore Hubs
+            </h4>
             <ul className="space-y-2 text-xs">
-              <li><Link href="/vijay-nagar" className="hover:text-amber-400 transition-colors">Vijay Nagar</Link></li>
-              <li><Link href="/palasia" className="hover:text-amber-400 transition-colors">Old & New Palasia</Link></li>
-              <li><Link href="/bhanwarkuan" className="hover:text-amber-400 transition-colors">Bhanwarkuan</Link></li>
-              <li><Link href="/rau" className="hover:text-amber-400 transition-colors">Rau & Silicon City</Link></li>
-              <li><Link href="/bengali-square" className="hover:text-amber-400 transition-colors">Bengali Square & Kanadia</Link></li>
-              <li><Link href="/service-areas" className="text-amber-400 hover:underline font-bold">All 40+ Localities →</Link></li>
+              <li><Link href="/vijay-nagar" className="hover:text-amber-400">Vijay Nagar Sector</Link></li>
+              <li><Link href="/palasia" className="hover:text-amber-400">Palasia Sector</Link></li>
+              <li><Link href="/bhanwarkuan" className="hover:text-amber-400">Bhanwarkuan Sector</Link></li>
+              <li><Link href="/rau" className="hover:text-amber-400">Rau Bypass Sector</Link></li>
+              <li><Link href="/sudama-nagar" className="hover:text-amber-400">Sudama Nagar Sector</Link></li>
             </ul>
           </div>
 
-          {/* Col 4: Contact & Support */}
+          {/* Col 4: Business Registration & Compliance */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-white font-heading">
+              Business Information
+            </h4>
+            <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800 space-y-2 text-xs">
+              <div className="text-amber-400 font-bold flex items-center gap-1">
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span>Registered Entity</span>
+              </div>
+              <p className="text-[11px] text-slate-300">PlumberIndore Tech Services Private Limited</p>
+              <p className="text-[10px] text-slate-400">Doorstep Home Services Network across Indore</p>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Bottom Line */}
+        <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Direct Helpline</h4>
-            <ul className="space-y-2.5 text-xs">
-              <li className="flex items-center space-x-2">
-                <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <a href="tel:+919752524398" className="hover:text-white font-bold">+91 97525 24398</a>
-              </li>
-              <li className="flex items-center space-x-2">
-                <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <a href="mailto:support@plumberindore.in" className="hover:text-white">support@plumberindore.in</a>
-              </li>
-              <li className="flex items-start space-x-2">
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                <span>136, Scheme No 54, PU4 Commercial, Vijay Nagar, Indore (MP) 452010</span>
-              </li>
-              <li className="flex items-center space-x-2 text-emerald-400 font-bold pt-1">
-                <ShieldCheck className="w-4 h-4" />
-                <span>30-Day Post Service Warranty</span>
-              </li>
-            </ul>
+            © {currentYear} PlumberIndore Tech Services Private Limited. All Rights Reserved.
+          </div>
+
+          <div className="flex items-center gap-6">
+            <Link href="/privacy-policy" className="hover:text-amber-400 transition-colors">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-amber-400 transition-colors">Terms of Service</Link>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
-          <div>
-            © {currentYear} PlumberIndore. All rights reserved. Registered under Madhya Pradesh Shop & Establishment Act.
-          </div>
-          <div className="flex items-center space-x-4">
-            <Link href="/terms-and-conditions" className="hover:text-slate-300">Terms of Service</Link>
-            <span>•</span>
-            <Link href="/privacy-policy" className="hover:text-slate-300">Privacy Policy</Link>
-            <span>•</span>
-            <Link href="/contact" className="hover:text-slate-300">Contact Us</Link>
-          </div>
-        </div>
       </div>
     </footer>
   );
