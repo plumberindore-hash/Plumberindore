@@ -122,7 +122,7 @@ export const DEFAULT_TEMPLATES = [
     title: 'Job Cancelled (Customer)',
     channel: 'WHATSAPP',
     recipient_type: 'CUSTOMER',
-    body_template: 'ℹ️ Your booking #{{job_number}} has been cancelled. If you need any assistance, please call +91 92299 59827.',
+    body_template: 'ℹ️ Your booking #{{job_number}} has been cancelled. If you need any assistance, please call +91 97525 24398.',
     required_variables: ['job_number'],
     is_enabled: true
   }

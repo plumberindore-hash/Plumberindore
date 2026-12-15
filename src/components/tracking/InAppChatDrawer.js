@@ -37,7 +37,7 @@ export default function InAppChatDrawer({ isOpen, onClose, booking }) {
           message: messageText,
           orderId: booking?.id || 'Direct',
           customerName: booking?.customerName || 'Customer',
-          customerPhone: booking?.customerPhone || '+91 91749 34135',
+          customerPhone: booking?.customerPhone || '+91 97525 24398',
           chatHistory: [...messages, newMsg]
         })
       }).catch(err => console.error('Background chat notification error:', err));
@@ -78,7 +78,7 @@ export default function InAppChatDrawer({ isOpen, onClose, booking }) {
 
           <div className="flex items-center gap-2">
             <a
-              href="tel:+919174934135"
+              href="tel:+919752524398"
               className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400"
               title="Call Helpline"
             >

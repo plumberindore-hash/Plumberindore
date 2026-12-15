@@ -159,8 +159,7 @@ export async function GET(request, { params }) {
         </div>
 
         <div class="footer">
-          Verified Service Guarantee: 30-Day Post Service Warranty Included.<br>
-          Helpline: +91 91749 34135 • Website: https://www.plumberindore.in
+          Helpline: +91 97525 24398 • Email: plumberindore@gmail.com • Website: https://www.plumberindore.in
         </div>
       </body>
       </html>

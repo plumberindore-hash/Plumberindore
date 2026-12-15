@@ -41,7 +41,7 @@ export default function OnlinePaymentModal({ isOpen, onClose, booking, onPayment
           invoiceNumber: `INV-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`,
           customerName: booking.customerName || 'Customer',
           customerEmail: booking.customerEmail || 'plumberindore@gmail.com',
-          customerPhone: booking.customerPhone || '+91 91749 34135',
+          customerPhone: booking.customerPhone || '+91 97525 24398',
           address: booking.address,
           serviceName: booking.serviceName,
           packageTitle: booking.packageTitle,
@@ -146,7 +146,7 @@ export default function OnlinePaymentModal({ isOpen, onClose, booking, onPayment
             <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl text-center space-y-3">
               <div className="w-36 h-36 bg-white p-2 rounded-xl border border-slate-300 mx-auto shadow-sm flex items-center justify-center">
                 <img
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(`upi://pay?pa=9174934135@yescred&pn=sarthak%20patidar&am=${booking.price}&cu=INR&tn=PlumberIndore%20Booking`)}`}
+                  src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(`upi://pay?pa=9752524398@yescred&pn=sarthak%20patidar&am=${booking.price}&cu=INR&tn=PlumberIndore%20Booking`)}`}
                   alt="UPI QR Code"
                   className="w-32 h-32 rounded-lg"
                 />
@@ -154,7 +154,7 @@ export default function OnlinePaymentModal({ isOpen, onClose, booking, onPayment
               <div>
                 <span className="text-[10px] text-slate-500 font-bold uppercase block">Verified Payee: sarthak patidar</span>
                 <span className="text-xs font-mono font-bold text-slate-900 bg-white px-3 py-1 rounded-lg border border-slate-200 inline-block mt-1">
-                  9174934135@yescred
+                  9752524398@yescred
                 </span>
               </div>
               <p className="text-[11px] font-medium text-slate-500">Scan via PhonePe, GPay, Paytm, or BHIM UPI</p>

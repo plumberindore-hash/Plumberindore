@@ -71,7 +71,7 @@ export async function POST(request) {
                 Book Your First Service →
               </a>
             </div>
-            <p style="font-size: 12px; color: #94a3b8; text-align: center;">Need urgent help? Call our 24/7 hotline at <a href="tel:+919174934135" style="color: #2563eb;">+91 91749 34135</a>.</p>
+            <p style="font-size: 12px; color: #94a3b8; text-align: center;">Need urgent help? Call our 24/7 hotline at <a href="tel:+919752524398" style="color: #2563eb;">+91 97525 24398</a>.</p>
           </div>
         </div>
       `;

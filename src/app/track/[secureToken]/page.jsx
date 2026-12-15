@@ -66,7 +66,7 @@ export default function CustomerTrackingPage({ params }) {
           <h2 className="text-lg font-bold text-[#0F172A] mb-1">Booking Not Available</h2>
           <p className="text-xs text-[#64748B] mb-5">{error || 'This tracking link may have expired or is invalid.'}</p>
           <a
-            href="tel:+919229959827"
+            href="tel:+919752524398"
             className="inline-flex items-center justify-center px-4 py-2.5 bg-[#0F1B33] text-white text-xs font-semibold rounded-xl hover:bg-[#16233D] transition shadow-sm"
           >
             <Phone className="w-3.5 h-3.5 mr-2" />
@@ -282,8 +282,8 @@ export default function CustomerTrackingPage({ params }) {
         {/* Customer Support Footer */}
         <div className="text-center pt-2 text-xs text-[#64748B]">
           <p>Questions about this visit? Call Indore Operations</p>
-          <a href="tel:+919229959827" className="font-bold text-[#0F1B33] hover:underline mt-0.5 inline-block">
-            +91 92299 59827
+          <a href="tel:+919752524398" className="font-bold text-[#0F1B33] hover:underline mt-0.5 inline-block">
+            +91 97525 24398
           </a>
         </div>
       </main>

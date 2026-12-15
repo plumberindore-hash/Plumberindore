@@ -107,7 +107,7 @@ export default function TrackingModal() {
                 </button>
 
                 <a
-                  href="tel:+919174934135"
+                  href="tel:+919752524398"
                   className="bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5"
                 >
                   <Phone className="w-3.5 h-3.5 text-amber-400" />

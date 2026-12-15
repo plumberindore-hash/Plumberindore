@@ -81,7 +81,7 @@ export async function GET(request, { params }) {
       totalAmount: Number(booking.total_amount),
       technician: tech ? {
         name: tech.title || 'Sunil Sharma',
-        phone: tech.phone || '+91 91749 34135',
+        phone: tech.phone || '+91 97525 24398',
         rating: Number(tech.rating || 4.9),
         repairsCount: Number(tech.repairs_count || 320),
         photo: tech.photo_url || '/technician-avatar.png',
@@ -89,7 +89,7 @@ export async function GET(request, { params }) {
         eta: tech.eta || 'Prompt Arrival'
       } : {
         name: 'Sunil Sharma (Senior Tech)',
-        phone: '+91 91749 34135',
+        phone: '+91 97525 24398',
         rating: 4.9,
         repairsCount: 340,
         photo: '/technician-avatar.png',

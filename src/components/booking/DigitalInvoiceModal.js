@@ -35,9 +35,9 @@ export default function DigitalInvoiceModal({ isOpen, onClose, booking, onOpenPa
       `*Date:* ${booking.date || new Date().toISOString().split('T')[0]}\n` +
       `---------------------------------\n` +
       `Warranty: 30-Day doorstep warranty included.\n` +
-      `Helpline: +91 91749 34135 | https://www.plumberindore.in`
+      `Helpline: +91 97525 24398 | https://www.plumberindore.in`
     );
-    const phone = (booking.customerPhone || '9174934135').replace(/[^0-9]/g, '');
+    const phone = (booking.customerPhone || '9752524398').replace(/[^0-9]/g, '');
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   };
 
@@ -53,7 +53,7 @@ export default function DigitalInvoiceModal({ isOpen, onClose, booking, onOpenPa
           invoiceNumber,
           customerName: booking.customerName || 'Valued Customer',
           customerEmail: booking.customerEmail || 'plumberindore@gmail.com',
-          customerPhone: booking.customerPhone || '+91 91749 34135',
+          customerPhone: booking.customerPhone || '+91 97525 24398',
           address: booking.address,
           serviceName: booking.serviceName,
           packageTitle: booking.packageTitle,
@@ -202,7 +202,7 @@ export default function DigitalInvoiceModal({ isOpen, onClose, booking, onOpenPa
                 </h2>
                 <p className="text-slate-500 font-medium">PlumberIndore Tech Services Private Limited</p>
                 <p className="text-slate-500">Doorstep Home Service Network, Indore, MP</p>
-                <p className="text-slate-500">Helpline: +91 91749 34135 | plumberindore@gmail.com</p>
+                <p className="text-slate-500">Helpline: +91 97525 24398 | plumberindore@gmail.com</p>
               </div>
 
               <div className="text-right space-y-1">
@@ -316,7 +316,7 @@ export default function DigitalInvoiceModal({ isOpen, onClose, booking, onOpenPa
             {/* Footer Note */}
             <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-[11px] text-emerald-900 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Thank you for choosing PlumberIndore! For support, call +91 91749 34135.</span>
+              <span>Thank you for choosing PlumberIndore! For support, call +91 97525 24398.</span>
             </div>
 
           </div>

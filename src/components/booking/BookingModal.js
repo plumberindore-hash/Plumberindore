@@ -781,7 +781,7 @@ export default function BookingModal() {
                 </button>
 
                 <a
-                  href={`https://wa.me/919174934135?text=${encodeURIComponent(`Hello PlumberIndore, I just booked service #${createdBooking.id} (${createdBooking.serviceName}) for ${createdBooking.customerName} at ${createdBooking.address}. Please confirm technician visit.`)}`}
+                  href={`https://wa.me/919752524398?text=${encodeURIComponent(`Hello PlumberIndore, I just booked service #${createdBooking.id} (${createdBooking.serviceName}) for ${createdBooking.customerName} at ${createdBooking.address}. Please confirm technician visit.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-xs text-center flex items-center justify-center gap-1.5 shadow-sm transition-all"
@@ -807,4 +807,3 @@ export default function BookingModal() {
     </div>
   );
 }
-
