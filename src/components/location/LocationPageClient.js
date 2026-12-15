@@ -102,11 +102,11 @@ export default function LocationPageClient({ areaInfo }) {
               </button>
 
               <a
-                href="tel:+919174934135"
+                href="tel:+919752524398"
                 className="bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-3.5 rounded-xl text-xs border border-slate-700 flex items-center justify-center gap-2 transition-colors"
               >
                 <Phone className="w-4 h-4 text-amber-400" />
-                <span>Call Hotline: +91 91749 34135</span>
+                <span>Call Hotline: +91 97525 24398</span>
               </a>
             </div>
           </div>
@@ -284,10 +284,10 @@ export default function LocationPageClient({ areaInfo }) {
                 Instant Booking ({areaInfo.name})
               </button>
               <a
-                href="tel:+919174934135"
+                href="tel:+919752524398"
                 className="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-5 rounded-xl text-xs border border-slate-700 text-center"
               >
-                +91 91749 34135
+                +91 97525 24398
               </a>
             </div>
           </div>

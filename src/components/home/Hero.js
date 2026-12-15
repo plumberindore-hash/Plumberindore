@@ -112,11 +112,11 @@ export default function Hero() {
               </button>
 
               <a
-                href="tel:+919174934135"
+                href="tel:+919752524398"
                 className="hidden sm:flex w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3.5 rounded-xl border border-slate-800 text-xs sm:text-sm transition-all items-center justify-center gap-2"
               >
                 <PhoneCall className="w-4 h-4 text-amber-400" />
-                <span>Helpline: +91 91749 34135</span>
+                <span>Helpline: +91 97525 24398</span>
               </a>
             </div>
 

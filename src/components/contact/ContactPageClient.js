@@ -38,7 +38,7 @@ export default function ContactPageClient() {
         setError(data.error || 'Failed to deliver message. Please call helpline directly.');
       }
     } catch (err) {
-      setError('Connection error. Please call our Indore helpline +91 91749 34135 directly.');
+      setError('Connection error. Please call our Indore helpline +91 97525 24398 directly.');
     } finally {
       setLoading(false);
     }
@@ -72,8 +72,8 @@ export default function ContactPageClient() {
             </div>
             <h3 className="font-bold text-slate-900 text-base font-heading">Business Helpline</h3>
             <p className="text-xs text-slate-500">Instant Booking & Inquiries</p>
-            <a href="tel:+919174934135" className="inline-block text-sm font-extrabold text-amber-600 hover:underline pt-1">
-              +91 91749 34135
+            <a href="tel:+919752524398" className="inline-block text-sm font-extrabold text-amber-600 hover:underline pt-1">
+              +91 97525 24398
             </a>
           </div>
 
@@ -83,8 +83,8 @@ export default function ContactPageClient() {
             </div>
             <h3 className="font-bold text-slate-900 text-base font-heading">WhatsApp Support</h3>
             <p className="text-xs text-slate-500">Location & Photo Sharing</p>
-            <a href="https://wa.me/919174934135" target="_blank" rel="noopener noreferrer" className="inline-block text-sm font-extrabold text-emerald-600 hover:underline pt-1">
-              +91 91749 34135
+            <a href="https://wa.me/919752524398" target="_blank" rel="noopener noreferrer" className="inline-block text-sm font-extrabold text-emerald-600 hover:underline pt-1">
+              +91 97525 24398
             </a>
           </div>
 
@@ -156,7 +156,7 @@ export default function ContactPageClient() {
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 91749 34135"
+                  placeholder="+91 97525 24398"
                   className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500"
                 />
               </div>
