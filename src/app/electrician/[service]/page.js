@@ -78,7 +78,7 @@ export default function ElectricianSubcategoryPage({ params }) {
     'provider': {
       '@type': 'LocalBusiness',
       'name': 'PlumberIndore',
-      'telephone': '+91-9174934135',
+      'telephone': '+91-9752524398',
       'email': 'plumberindore@gmail.com',
       'priceRange': '₹₹',
       'address': {

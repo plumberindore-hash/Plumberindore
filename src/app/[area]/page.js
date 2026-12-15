@@ -72,7 +72,7 @@ export default function AreaLandingPage({ params }) {
     '@type': 'LocalBusiness',
     'name': `PlumberIndore - ${areaInfo.name}`,
     'description': `Doorstep Plumbing, Electrician, Pest Control and Home Appliance Repair in ${areaInfo.name}, Indore.`,
-    'telephone': '+91-9174934135',
+    'telephone': '+91-9752524398',
     'email': 'plumberindore@gmail.com',
     'url': `https://www.plumberindore.in/${areaInfo.slug}`,
     'priceRange': '₹₹',
