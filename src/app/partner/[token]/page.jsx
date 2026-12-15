@@ -535,7 +535,7 @@ export default function WorkerMobileConsolePage({ params }) {
         <h1 className="text-xl font-black text-white">Access Token Revoked</h1>
         <p className="text-sm text-slate-300 mt-2 max-w-xs">{revokedReason}</p>
         <div className="mt-6 p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-400 max-w-xs">
-          Please contact PlumberIndore Operations Support at <span className="text-[#FFB21A] font-bold">+91 92299 59827</span> to generate a new mobile session link.
+          Please contact PlumberIndore Operations Support at <span className="text-[#FFB21A] font-bold">+91 97525 24398</span> to generate a new mobile session link.
         </div>
       </div>
     );
