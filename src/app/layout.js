@@ -4,6 +4,7 @@ import './globals.css';
 import CustomerLayoutChrome from '../components/layout/CustomerLayoutChrome';
 import { BookingProvider } from '../context/BookingContext';
 import { LanguageProvider } from '../context/LanguageContext';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata = {
   metadataBase: new URL('https://www.plumberindore.in'),
@@ -79,6 +80,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </CustomerLayoutChrome>
           </BookingProvider>
         </LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );
