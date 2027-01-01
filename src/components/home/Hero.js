@@ -22,28 +22,28 @@ const SERVICE_CALLOUTS = [
     id: 'plumber',
     label: 'PLUMBING',
     icon: Wrench,
-    position: 'top-[16%] left-[4%] xl:left-[2%]',
+    position: 'top-[10%] left-[2%] xl:left-[0%]',
     delayClass: 'animate-hero-float',
   },
   {
     id: 'ac-repair',
     label: 'AC SERVICE',
     icon: Wind,
-    position: 'top-[22%] right-[2%] xl:right-[0%]',
+    position: 'top-[16%] right-[1%] xl:right-[0%]',
     delayClass: 'animate-hero-float-delayed',
   },
   {
     id: 'ro-purifier',
     label: 'RO PURIFIER',
     icon: Droplets,
-    position: 'bottom-[24%] left-[2%] xl:left-[0%]',
+    position: 'bottom-[30%] left-[1%] xl:left-[-2%]',
     delayClass: 'animate-hero-float-delayed',
   },
   {
     id: 'electrician',
     label: 'ELECTRICAL',
     icon: Zap,
-    position: 'bottom-[18%] right-[3%] xl:right-[1%]',
+    position: 'bottom-[22%] right-[1%] xl:right-[0%]',
     delayClass: 'animate-hero-float',
   },
 ];
@@ -182,7 +182,7 @@ export default function Hero() {
           {/* Right Column: 3D Isometric Visual & Floating UI Badges */}
           <div className="lg:col-span-6 relative flex flex-col items-center justify-center">
             {/* Top Live Badge */}
-            <div className="mb-3 lg:mb-0 lg:absolute lg:top-1 lg:right-4 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d152a]/90 backdrop-blur-md border border-emerald-500/35 text-[11px] font-semibold text-emerald-300 shadow-lg">
+            <div className="mb-3 lg:mb-0 lg:self-end lg:mr-2 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d152a]/90 backdrop-blur-md border border-emerald-500/35 text-[11px] font-semibold text-emerald-300 shadow-lg">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 animate-pulse" />
@@ -191,14 +191,14 @@ export default function Hero() {
             </div>
 
             {/* Blended 3D Hero Illustration */}
-            <div className="relative w-full max-w-[560px] mx-auto flex items-center justify-center py-2 lg:py-8">
+            <div className="relative w-full max-w-[580px] min-h-[260px] sm:min-h-[340px] lg:min-h-[410px] mx-auto flex items-center justify-center py-2 lg:py-4">
               {/* Warm ambient glow behind 3D house */}
               <div className="absolute inset-8 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
 
               <img
-                src="/images/hero-banner-3d.png"
+                src="/api/hero-image"
                 alt="PlumberIndore 3D Home Services — Technician and Service Van"
-                className="relative z-10 w-full h-auto max-h-[430px] object-contain select-none [mask-image:radial-gradient(ellipse_at_center,black_58%,transparent_98%)]"
+                className="relative z-10 w-full h-auto max-h-[410px] object-contain select-none [mask-image:radial-gradient(ellipse_at_center,black_62%,transparent_98%)]"
               />
 
               {/* 4 Clickable/Hoverable Glowing Service Callouts (Desktop Overlay) */}
