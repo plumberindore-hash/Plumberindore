@@ -9,7 +9,7 @@ import p4 from './p4';
 import p5 from './p5';
 import p6 from './p6';
 
-const HERO_IMAGE_BASE64 = p0 + p1 + p2 + p3 + p4 + p5 + p6;
+const HERO_IMAGE_BASE64 = p0 + p1 + p2 + p3 + p4 + p5.slice(0, 4000) + p6;
 
 export async function GET() {
   const customPath = path.join(process.cwd(), 'public', 'images', 'hero-banner-3d.png');
