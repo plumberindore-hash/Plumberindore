@@ -13,7 +13,9 @@ const fixedP3 = p3.replace(
   'KKKAEooooAKKKKAEooooAKKKKACiiigBaKKK',
   'KKKAEooooAKKKKACiiigAooooAKKKKACiiigBaKKK'
 );
-const HERO_IMAGE_BASE64 = p0 + p1 + p2 + fixedP3 + p4 + p5.slice(0, 4000) + p6;
+const fixedP5 =
+  p5.slice(0, 3960) + 'AUUUUAFFFFAC0tNpaAFpaSigBaKSloAM0tJRTAdRS';
+const HERO_IMAGE_BASE64 = p0 + p1 + p2 + fixedP3 + p4 + fixedP5 + p6;
 
 export async function GET() {
   const customPath = path.join(process.cwd(), 'public', 'images', 'hero-banner-3d.png');
