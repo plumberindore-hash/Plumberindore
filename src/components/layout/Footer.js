@@ -96,6 +96,17 @@ export default function Footer() {
                 <Mail className="w-4 h-4 text-amber-400 shrink-0" />
                 <a href="mailto:plumberindore@gmail.com" className="hover:text-amber-400 font-semibold">plumberindore@gmail.com</a>
               </div>
+              <div className="flex items-center gap-2">
+                <ExternalLink className="w-4 h-4 text-amber-400 shrink-0" />
+                <a
+                  href="https://share.google/M7evgPfuv3J4wdy0z"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-amber-400 font-semibold"
+                >
+                  Google Business Profile
+                </a>
+              </div>
             </div>
 
             {/* Social Media Icons Row */}

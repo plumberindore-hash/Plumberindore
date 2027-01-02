@@ -59,6 +59,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'LocalBusiness',
+              name: 'PlumberIndore',
+              url: 'https://www.plumberindore.in',
+              telephone: '+91-9752524398',
+              email: 'plumberindore@gmail.com',
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Indore',
+                addressRegion: 'MP',
+                addressCountry: 'IN',
+              },
+              areaServed: {
+                '@type': 'City',
+                name: 'Indore',
+              },
+              sameAs: [
+                'https://share.google/M7evgPfuv3J4wdy0z',
+                'https://www.facebook.com/61593767434572/',
+                'https://www.instagram.com/plumberindore',
+                'https://www.linkedin.com/company/plumber-indore/',
+              ],
+            }),
+          }}
+        />
       </head>
       <body className="font-sans antialiased text-slate-800 bg-white selection:bg-amber-400 selection:text-slate-950 flex flex-col min-h-screen">
         {/* Google Tag Manager (noscript) */}

@@ -181,15 +181,6 @@ export default function Hero() {
 
           {/* Right Column: 3D Isometric Visual & Floating UI Badges */}
           <div className="lg:col-span-6 relative flex flex-col items-center justify-center">
-            {/* Top Live Badge */}
-            <div className="mb-3 lg:mb-0 lg:self-end lg:mr-2 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d152a]/90 backdrop-blur-md border border-emerald-500/35 text-[11px] font-semibold text-emerald-300 shadow-lg">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400 animate-pulse" />
-              </span>
-              <span>LIVE: 52+ Vans Active Today Across Indore</span>
-            </div>
-
             {/* Blended 3D Hero Illustration */}
             <div className="relative w-full max-w-[580px] min-h-[260px] sm:min-h-[340px] lg:min-h-[410px] mx-auto flex items-center justify-center py-2 lg:py-4">
               {/* Warm ambient glow behind 3D house */}
@@ -198,7 +189,12 @@ export default function Hero() {
               <img
                 src="/api/hero-image"
                 alt="PlumberIndore 3D Home Services — Technician and Service Van"
-                className="relative z-10 w-full h-auto max-h-[410px] object-contain select-none [mask-image:radial-gradient(ellipse_at_center,black_62%,transparent_98%)]"
+                width={768}
+                height={432}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className="relative z-10 w-full h-auto max-h-[410px] object-contain select-none [mask-image:radial-gradient(ellipse_at_center,black_70%,transparent_100%)]"
               />
 
               {/* 4 Clickable/Hoverable Glowing Service Callouts (Desktop Overlay) */}
@@ -222,7 +218,7 @@ export default function Hero() {
               })}
 
               {/* Left Floating Rapid Response Card (Desktop) */}
-              <div className="hidden lg:flex absolute bottom-12 -left-4 z-20 items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#0d152a]/90 backdrop-blur-md border border-slate-700/80 shadow-xl max-w-[270px] animate-hero-float">
+              <div className="hidden lg:flex absolute bottom-10 -left-4 z-20 items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#0d152a]/90 backdrop-blur-md border border-slate-700/80 shadow-xl max-w-[270px] animate-hero-float">
                 <div className="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4 text-amber-400" />
                 </div>
@@ -235,12 +231,12 @@ export default function Hero() {
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Bottom Shield Pill (Desktop) */}
-              <div className="hidden lg:inline-flex absolute bottom-1 right-6 z-20 items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d152a]/90 backdrop-blur-md border border-slate-700/80 text-[11px] font-semibold text-slate-200 shadow-lg">
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Background Checked &amp; Insured</span>
-              </div>
+            {/* Bottom Shield Pill (Desktop — positioned clear of bottom-right chat widget) */}
+            <div className="hidden lg:inline-flex mt-1 z-20 items-center gap-2 px-4 py-1.5 rounded-full bg-[#0d152a]/90 backdrop-blur-md border border-slate-700/80 text-[11px] font-semibold text-slate-200 shadow-lg">
+              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>Background Checked &amp; Insured</span>
             </div>
 
             {/* Mobile/Tablet Compact Stacked Badges & Service Callouts */}
